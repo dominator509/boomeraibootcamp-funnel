@@ -20,8 +20,8 @@ one find-replace across the 9 pages + sitemap.xml + robots.launch.txt.
 
 LAUNCH CHECKLIST (flips, in order):
 1. Point the domain in Cloudflare Pages; set SITE_URL to the real domain.
-2. Decide what serves at "/": index.html is currently an internal ladder
-   preview page. Recommend serving optin at / and moving the ladder page.
+2. DONE (Dec 2, his call): "/" 301-redirects to /sales via public/_redirects;
+   the internal ladder preview moved to /ladder.
 3. Remove <meta name="robots" content="noindex"> from the 9 indexable pages
    only; keep it on checkout, upsell, downsell, thanks, welcome, bump.
 4. In functions/_middleware.js, stop setting X-Robots-Tag: noindex globally
