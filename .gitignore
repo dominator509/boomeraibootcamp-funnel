@@ -1,0 +1,8 @@
+.wrangler/
+node_modules/
+*.zip
+curr/
+narration/
+__pycache__/
+public/video/*.mp4
+public/audio/*.mp3

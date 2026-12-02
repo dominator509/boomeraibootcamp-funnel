@@ -1,0 +1,14 @@
+User-agent: *
+Disallow: /checkout
+Disallow: /upsell
+Disallow: /downsell
+Disallow: /thanks
+Disallow: /welcome
+Disallow: /bump
+Disallow: /course
+Disallow: /lesson-
+Disallow: /certificate
+Disallow: /downloads/
+Disallow: /api/
+
+Sitemap: https://boomeraibootcamp.com/sitemap.xml

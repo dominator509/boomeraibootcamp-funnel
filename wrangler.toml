@@ -1,0 +1,7 @@
+name = "bootcamp-funnel-test"
+compatibility_date = "2026-11-27"
+pages_build_output_dir = "public"
+
+[[kv_namespaces]]
+binding = "NURTURE"
+id = "1f60f7ba28274194a4dede5341971f1c"

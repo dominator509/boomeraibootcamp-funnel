@@ -1,0 +1,26 @@
+name: check
+on: [push, pull_request]
+jobs:
+  scrub-and-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Identity scrub guard
+        run: |
+          if grep -rniE '\b(dominic|deterministic|dswmarketing|sarria)\b|4826|99220|gmail\.com' public functions *.md wrangler.toml; then
+            echo 'Personal identifier found in repo - scrub before pushing'; exit 1
+          fi
+      - name: Function syntax check
+        run: |
+          sudo npm install -g esbuild >/dev/null 2>&1
+          for f in functions/*.js functions/api/*.js; do esbuild "$f" --outfile=/dev/null; done
+      - name: JSON-LD parses
+        run: |
+          python3 - <<'PY'
+          import re, json, glob, sys
+          for f in glob.glob('public/*.html'):
+              h = open(f).read()
+              for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', h, re.S):
+                  json.loads(m.group(1))
+          print('all JSON-LD valid')
+          PY

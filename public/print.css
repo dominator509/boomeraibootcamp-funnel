@@ -1,0 +1,11 @@
+@media print{
+ .bchead,#vslot,.btn,a.skip,.top a[aria-label]{display:none !important}
+ html,body{background:#fff !important;color:#000 !important;font-size:15pt}
+ .wrap{max-width:100%;padding:0}
+ .card{box-shadow:none !important;border:2px solid #444;background:#fff !important}
+ details.tr>*{display:block !important}
+ details.tr summary{font-weight:800;list-style:none;cursor:default}
+ h1{font-size:22pt} h2{font-size:16pt;page-break-after:avoid}
+ .vo{page-break-inside:avoid;border-left-color:#666}
+ a{color:#000;text-decoration:underline}
+}
