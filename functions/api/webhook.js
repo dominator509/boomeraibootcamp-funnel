@@ -41,7 +41,7 @@ export async function onRequestPost({request,env,waitUntil}){
   }
   // Queue the buyer onboarding sequence (days 1-24, six emails).
   let scheduled=0;
-  for(const m of buyerEmails(site,s.id,email)){
+  for(const m of buyerEmails(env,site,s.id,email)){
     const q=await sendEmail(env,email,m.subject,m.text,m.at);
     if(q.ok)scheduled++;
   }
