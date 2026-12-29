@@ -22,7 +22,7 @@ export async function onRequestPost({request,env,waitUntil}){
   const key='n:'+email;
   if(!(await env.NURTURE.get(key).catch(()=>null))){
     const ids=[];
-    for(const m of nurtureEmails(site,email)){
+    for(const m of nurtureEmails(env,site,email)){
       const s=await sendEmail(env,email,m.subject,m.text,m.at);
       if(s.ok&&s.id)ids.push(s.id);
     }

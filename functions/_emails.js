@@ -28,7 +28,7 @@ const inDays=n=>new Date(Date.now()+n*86400000).toISOString();
 
 // Lead drip, days 1-30 after opt-in. Cancels on purchase (IDs in KV).
 // Weeks 5-52 live in _year.js (LEAD_WEEKLY) for the weekly letter.
-export function nurtureEmails(site,to){
+export function nurtureEmails(env,site,to){
   const sales=site+'/sales',taster=site+'/taster-1';
   const first=[
     {d:1,a:'Am I too old to learn this?',b:'The question I hear most, answered',p:'Straight answer inside, no hype.',
@@ -44,7 +44,7 @@ export function nurtureEmails(site,to){
 
 // Buyer onboarding, days 1-24 after purchase. {link} is their access link.
 // Months 2-12 live in _year.js (BUYER_MONTHLY) for the monthly letter.
-export function buyerEmails(site,sessionId,to){
+export function buyerEmails(env,site,sessionId,to){
   const link=site+'/api/access?s='+encodeURIComponent(sessionId);
   const first=[
     {d:1,a:'Lesson 1.1 takes nine minutes',b:'Nine minutes tonight, that is all',p:'Watch one, do one, reply if stuck.',
